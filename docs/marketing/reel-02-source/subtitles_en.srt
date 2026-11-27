@@ -1,0 +1,99 @@
+1
+00:00:00,300 --> 00:00:03,450
+Stop making hackathon teams with your best friends.
+
+2
+00:00:03,550 --> 00:00:06,350
+Four frontend devs. Zero backend.
+
+3
+00:00:06,450 --> 00:00:08,100
+So you beg in group chats.
+
+4
+00:00:08,150 --> 00:00:10,063
+And nobody replies.
+
+5
+00:00:11,000 --> 00:00:13,712
+Meet FMT. FindMyTeam.
+
+6
+00:00:13,900 --> 00:00:15,454
+Sign in with Google.
+
+7
+00:00:15,504 --> 00:00:18,050
+Only B.Tech and B.E. students get in.
+
+8
+00:00:18,100 --> 00:00:20,583
+Your profile shows your skills, your roles,
+
+9
+00:00:20,633 --> 00:00:23,000
+and your real GitHub activity.
+
+10
+00:00:23,050 --> 00:00:24,704
+Verify your college email,
+
+11
+00:00:24,754 --> 00:00:27,150
+and earn a Verified student badge.
+
+12
+00:00:27,200 --> 00:00:28,216
+Then, Scout.
+
+13
+00:00:28,266 --> 00:00:30,950
+One student at a time, from other colleges.
+
+14
+00:00:31,000 --> 00:00:32,395
+Swipe right to team up.
+
+15
+00:00:32,445 --> 00:00:33,685
+Swipe left to skip.
+
+16
+00:00:33,735 --> 00:00:36,550
+Every card tells you why you match.
+
+17
+00:00:36,600 --> 00:00:38,286
+When they accept, you're connected.
+
+18
+00:00:38,336 --> 00:00:39,550
+Chat, live.
+
+19
+00:00:39,600 --> 00:00:42,500
+Search anyone, by skill, name, or college.
+
+20
+00:00:42,550 --> 00:00:43,686
+Follow hackathons,
+
+21
+00:00:43,736 --> 00:00:46,050
+and find teams that need your role.
+
+22
+00:00:46,100 --> 00:00:47,411
+And soon, with Pro,
+
+23
+00:00:47,461 --> 00:00:50,350
+pitch your project to verified investors.
+
+24
+00:00:50,400 --> 00:00:52,296
+Finding your team is free.
+
+25
+00:00:52,800 --> 00:00:55,540
+Join the waitlist. Link in bio.

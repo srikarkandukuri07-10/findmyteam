@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reel source files (built with the Lemo-Opuscar toolkit, not part of the app):
+    "docs/marketing/**",
   ]),
 ]);
 

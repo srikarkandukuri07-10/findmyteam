@@ -1,0 +1,100 @@
+[
+ {
+  "id": "l01",
+  "text": "Stop making hackathon teams with your best friends.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l02",
+  "text": "Four frontend devs. Zero backend.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l03",
+  "text": "So you beg in group chats.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l04",
+  "text": "And nobody replies.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l05",
+  "text": "Meet F M T. Find My Team.",
+  "asr": "Meet FMT. Find my team.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l06",
+  "text": "Sign in with Google. Only B Tech and B E students get in.",
+  "asr": "Sign in with Google. Only BTech and BE students get in.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l07",
+  "text": "Your profile shows your skills, your roles, and your real GitHub activity.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l08",
+  "text": "Verify your college email, and earn a Verified student badge.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l09",
+  "text": "Then, Scout. One student at a time, from other colleges.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l10",
+  "text": "Swipe right to team up. Swipe left to skip. Every card tells you why you match.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l11",
+  "text": "When they accept, you're connected. Chat, live.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l12",
+  "text": "Search anyone, by skill, name, or college.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l13",
+  "text": "Follow hackathons, and find teams that need your role.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l14",
+  "text": "And soon, with Pro, pitch your project to verified investors.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l15",
+  "text": "Finding your team is free.",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "l16",
+  "text": "Join the waitlist. Link in bio.",
+  "voice": "am_michael",
+  "speed": 1.08
+ }
+]
