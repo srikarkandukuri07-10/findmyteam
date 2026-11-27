@@ -28,7 +28,7 @@ const CAP = {
   v15: ['Swipe *right* to connect.', 0], v16: ['Swipe left to *skip.* They never find out.', 1], v17: ['Every card shows their skills, their role, their real *GitHub…*', 0],
   v18: ['and *why* you two match.', 1], v19: ["Teams post *open spots,* so you see who's looking for a teammate right now.", 0], v20: ["They accept, and you're *connected.*", 0],
   v21: ['Then *chat,* network, and actually get to know them.', 1], v22: ['Search *anyone* by skill, name, or college.', 0], v23: ['Built for *B.Tech* students. Profiles linked to real GitHub.', 1],
-  v24: ["And it's *free.*", 0], v25: ['Keep your *friends.*', 0], v26: ["Just add the one you're *missing.*", 1], v27: ['Join the *waitlist.* Link in bio.', 0],
+  v24: ["And it's *free.*", 0], v25: ['Keep your *friends.*', 0], v26: ["Just add the one you're *missing.*", 1], v27: ['FMT is *live* now. Link in bio.', 0],
 };
 // captions: chunks of ≤ 5 words (break after punctuation), each shown from its first word until the next chunk starts
 let CHUNKS = null;
@@ -58,7 +58,7 @@ function caption(g, t, kind) {
 }
 
 // ───────── chapter header + persistent widgets ─────────
-const CH = [['v01', '01', 'the problem', 'your squad'], ['v12', '02', 'meet FMT', 'find my team'], ['v14', '03', 'how it works', '6 steps'], ['v24', '04', 'join', 'waitlist open']];
+const CH = [['v01', '01', 'the problem', 'your squad'], ['v12', '02', 'meet FMT', 'find my team'], ['v14', '03', 'how it works', '6 steps'], ['v24', '04', 'join', 'live now']];
 function chapter(t) { let c = CH[0]; for (const k of CH) if (t >= s0(k[0])) c = k; return c; }
 function header(g, t, dark) {
   const c = chapter(t), i = CH.indexOf(c) + 1;
@@ -120,7 +120,7 @@ function widget(g, t, dark) {
   for (let k = 0; k < 5; k++) { g.fillStyle = k < n ? (k === 4 ? C.red : C.ink) : 'rgba(0,0,0,.12)'; rr(g, x + 176 + k * 22, y + 40, 16, 34, 4); g.fill(); }
   g.restore();
 }
-const BADGES = [['v03', 'CHECK 01', 'the idea?'], ['v05', 'CHECK 03', 'the team.'], ['v09', '03:00 AM', 'backend down'], ['v12', 'FMT', 'find my team'], ['v14', 'STEP 01', 'scout'], ['v15', 'STEP 02', 'swipe right'], ['v17', 'STEP 03', 'their profile'], ['v19', 'STEP 04', 'open teams'], ['v20', 'STEP 05', 'connect'], ['v22', 'STEP 06', 'search'], ['v24', 'PRICE', '₹0 · free'], ['v25', 'TEAM', '4 + 1'], ['v27', 'WAITLIST', 'link in bio']];
+const BADGES = [['v03', 'CHECK 01', 'the idea?'], ['v05', 'CHECK 03', 'the team.'], ['v09', '03:00 AM', 'backend down'], ['v12', 'FMT', 'find my team'], ['v14', 'STEP 01', 'scout'], ['v15', 'STEP 02', 'swipe right'], ['v17', 'STEP 03', 'their profile'], ['v19', 'STEP 04', 'open teams'], ['v20', 'STEP 05', 'connect'], ['v22', 'STEP 06', 'search'], ['v24', 'PRICE', '₹0 · free'], ['v25', 'TEAM', '4 + 1'], ['v27', 'LIVE NOW', 'link in bio']];
 function badge(g, t, dark) {
   let b = null; for (const k of BADGES) if (t >= s0(k[0])) b = k; if (!b) return;
   const t0 = s0(b[0]), p = back(seg(t, t0, t0 + 0.3)); const x = 480, y = 1470;
@@ -337,9 +337,9 @@ scene('v25', 'cream', (g, t) => {
       if (p >= 1) txt(g, '+1', x + w - 80, yy, 54, { wt: 800, col: C.red, align: 'center' }); }
   });
 });
-// 27 join the waitlist — red
+// 27 FMT is live — red
 scene('v27', 'red', (g, t) => {
-  pop(g, t, s0('v27'), 540, 860, () => { g.save(); g.translate(540, 860); g.rotate(-0.04); halftone(g, -400, -100, 820, 220, false); g.fillStyle = C.ink; rr(g, -420, -120, 840, 220, 24); g.fill(); txt(g, 'JOIN THE WAITLIST', 0, -10, 76, { wt: 800, col: C.white, align: 'center' }); g.restore();
+  pop(g, t, s0('v27'), 540, 860, () => { g.save(); g.translate(540, 860); g.rotate(-0.04); halftone(g, -400, -100, 820, 220, false); g.fillStyle = C.ink; rr(g, -420, -120, 840, 220, 24); g.fill(); txt(g, 'LIVE NOW · SIGN UP', 0, -10, 76, { wt: 800, col: C.white, align: 'center' }); g.restore();
     const p = seg(t, s0('v27') + .3, s0('v27') + .8); if (p > 0) cursor(g, lerp(900, 640, eo(p)), lerp(1100, 880, eo(p)), 1.8, p > .95 ? 1 : 0); });
   const ta = wt('v27', 3); pop(g, t, ta, 540, 1130, () => { txt(g, 'link in bio  ·  findmyteam.tech', 540, 1130, 44, { wt: 700, fam: 'Mono', col: C.ink, align: 'center' }); });
 });
