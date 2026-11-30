@@ -375,7 +375,7 @@ Home gets a post box ("What type of teammates are you looking for?") and a feed 
 At the founder's request there is no age restriction anywhere, and onboarding no longer asks for a birth year, to keep sign-up short.
 
 - **Why now.** A student was stuck on onboarding Card 1 with "Couldn't save your details": the form accepted birth years 1986–2012 but the database only 1990–2015, so the save failed.
-- **Database** (`20261130000030_no_age_limit.sql`): the birth-year range check is gone, finishing onboarding no longer needs a birth year, and `save_onboarding_details` has an 8-argument version without it. The old 9-argument version stays until the new app is live on production; drop it in the next migration. Existing birth years stay stored, nullable.
+- **Database** (`20261130000030_no_age_limit.sql`): the birth-year range check is gone, finishing onboarding no longer needs a birth year, and `save_onboarding_details` has an 8-argument version without it. The old 9-argument version was dropped once the new app was live (`20261130000031_drop_old_save_details.sql`). Existing birth years stay stored, nullable.
 - **App:** the Birth year field, its validation and the privacy-page mention are removed.
 - **Open risk (D4 still applies).** Without a birth year FMT cannot tell whether someone is under 18. India's DPDP Act needs verifiable parental consent for minors, and Pro's investor pitching says 18+. Revisit before Pro launches or if legal advice requires it.
 

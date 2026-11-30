@@ -770,34 +770,19 @@ export type Database = {
           year_of_study: number | null
         }[]
       }
-      save_onboarding_details:
-        | {
-            Args: {
-              p_birth_year: number
-              p_branch_id: number
-              p_college: string
-              p_consent_version: string
-              p_degree: Database["public"]["Enums"]["degree"]
-              p_display_name: string
-              p_graduation_year: number
-              p_phone: string
-              p_year_of_study: number
-            }
-            Returns: undefined
-          }
-        | {
-            Args: {
-              p_branch_id: number
-              p_college: string
-              p_consent_version: string
-              p_degree: Database["public"]["Enums"]["degree"]
-              p_display_name: string
-              p_graduation_year: number
-              p_phone: string
-              p_year_of_study: number
-            }
-            Returns: undefined
-          }
+      save_onboarding_details: {
+        Args: {
+          p_branch_id: number
+          p_college: string
+          p_consent_version: string
+          p_degree: Database["public"]["Enums"]["degree"]
+          p_display_name: string
+          p_graduation_year: number
+          p_phone: string
+          p_year_of_study: number
+        }
+        Returns: undefined
+      }
       search_colleges: {
         Args: { p_query: string }
         Returns: { id: number; kind: string; name: string; pending: boolean; place: string | null }[]
