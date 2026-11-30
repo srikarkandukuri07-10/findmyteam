@@ -74,16 +74,31 @@ export function buildScenes() {
     const xs = [300, 440, 580, 720]; xs.forEach((x, i) => { const f = eo(seg(t, s0('v05') + i * .08, s0('v05') + .25 + i * .08)); stick(g, t, { x: x + f * 40, y: 1240, s: 1.4, rot: f * 1.35, face: 'shock', la: A.up, ra: A.up, k: 40 + i }); });
     const ta = s0('v05') + .45; if (t > ta) pop(g, t, ta, 540, 900, () => cross(g, 540, 900, 380), { from: 2, d: .16 });
   });
-  // v06 — pull back: tiny friend circle in the middle, a page of students from other colleges, role tags lighting
+  // v06 — newcomers arrive; the hero kicks his old teammates out one by one and teams up with them
   scene(s0('v06') - 0.04, 'cream', (g, t) => {
-    const z = lerp(2.6, 1, eo(seg(t, s0('v06'), s0('v06') + .5)));
-    g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
-    g.save(); g.strokeStyle = C.red; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.ellipse(540, 930, 95, 70, 0, 0, 6.283); g.stroke(); g.restore();
-    [480, 520, 560, 600].forEach((x, i) => stick(g, t, { x, y: 960, s: .38, la: A.hug, ra: A.hug, k: 60 + i }));
+    const T0 = s0('v06'), K = [T0 + 0.35, T0 + 1.05, T0 + 1.75];
+    // the crowd of students who think differently (faint ring)
     const ROLES = ['BACKEND', 'DESIGN', 'ML', 'PITCH', 'CLOUD', 'APP DEV'];
-    for (let i = 0; i < 14; i++) { const an = i / 14 * 6.283 + .2, r = 330 + (i % 2) * 120, x = 540 + Math.cos(an) * r * 1.05, y = 960 + Math.sin(an) * r * 1.15; const on = t > wt('v06', 3) + i * .05;
-      stick(g, t, { x, y: y + 40, s: .62, face: 'smile', la: i % 3 ? A.down : A.wave, k: 70 + i, tag: i % 2 ? { s: ROLES[i % 6], on } : null }); }
-    g.restore();
+    for (let i = 0; i < 10; i++) { const an = i / 10 * 6.283 + .3, x = 540 + Math.cos(an) * 430, y = 1010 + Math.sin(an) * 330, a = seg(t, T0 + i * .03, T0 + .2 + i * .03);
+      if (a > 0) stick(g, t, { x, y, s: .5, alpha: .35 * a, face: 'smile', la: A.wave, k: 90 + i }); }
+    const BOT = 1260;
+    // victims (old teammates): x, kick time, fly direction
+    const V = [[280, K[0], -1], [640, K[1], 1], [800, K[2], 1]];
+    V.forEach(([x, k, dir], i) => { const p = clamp((t - k) / 0.6);
+      if (p >= 1) return; const fx = x + dir * 950 * p, fy = BOT - 900 * p + 700 * p * p;
+      stick(g, t, { x: fx, y: fy, s: 1.15, rot: dir * p * 9, face: p > 0 ? 'shock' : 'smile', la: p > 0 ? A.up : A.down, ra: p > 0 ? A.up : A.down, k: 120 + i, tag: p > 0 ? null : { s: 'FRIEND' } });
+      if (p > 0 && p < .35) { g.save(); g.translate(x + dir * 20, BOT - 160); g.rotate(dir * -.2); const s2 = back(p / .35); g.scale(s2, s2); txt(g, 'KICK!', 0, 0, 52, { wt: 800, col: C.red, align: 'center' }); g.restore(); } });
+    // newcomers: arrive just after each kick and take the empty spot
+    const N = [[-150, 280, 'BACKEND'], [640, 640, 'DESIGN'], [1230, 800, 'ML']];
+    N.forEach(([sx, x, role], i) => { const a = eo(seg(t, K[i] + 0.05, K[i] + 0.45)); if (a <= 0) return;
+      const fromTop = i === 1, nx = fromTop ? x : lerp(sx, x, a), ny = fromTop ? lerp(500, BOT, a) : BOT - Math.abs(Math.sin(a * 9)) * 30 * (1 - a);
+      const run = a < 1 ? Math.sin(t * 22) * 0.6 : 0;
+      stick(g, t, { x: nx, y: ny, s: 1.15, face: 'smile', ll: [0.2 + run, -.1], rl: [0.2 - run, -.1], la: a >= 1 ? A.hug : A.down, ra: a >= 1 ? A.hug : A.down, k: 140 + i, tag: { s: role, on: true } }); });
+    // the hero: slides next to each victim, kicks, then settles in the middle of the new team
+    const pos = t < K[0] + .2 ? 420 : t < K[1] - .2 ? 420 : t < K[1] + .2 ? lerp(420, 530, eo(seg(t, K[1] - .2, K[1] - .05))) : t < K[2] - .2 ? 530 : t < K[2] + .25 ? lerp(530, 690, eo(seg(t, K[2] - .2, K[2] - .05))) : lerp(690, 460, eo(seg(t, K[2] + .25, K[2] + .55)));
+    const kickAt = K.findIndex(k => t >= k - .05 && t < k + .18), dir = kickAt < 0 ? 0 : V[kickAt][2];
+    stick(g, t, { x: pos, y: BOT, s: 1.25, face: kickAt >= 0 ? 'flat' : 'smile', lean: -dir * .15,
+      ll: dir < 0 ? [1.5, 0] : [0.18, -.05], rl: dir > 0 ? [1.5, 0] : [0.18, -.05], la: t > K[2] + .55 ? A.hug : A.down, ra: t > K[2] + .55 ? A.hug : A.down, k: 160, tag: { s: 'YOU' } });
   });
   // ── motion graphics from here ──
   // v07 — FMT stamp
@@ -92,19 +107,28 @@ export function buildScenes() {
     g.save(); g.translate(540, 920); g.scale(k, k); g.rotate(-0.04); halftone(g, -360, -170, 740, 360, false); g.fillStyle = C.red; rr(g, -380, -190, 740, 360, 30); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 6; rr(g, -380, -190, 740, 360, 30); g.stroke();
     txt(g, 'FindMyTeam', -10, -20, 120, { wt: 800, col: C.white, align: 'center' }); txt(g, 'hackathon teammates · beyond your circle', -10, 80, 28, { wt: 600, fam: 'Mono', col: C.white, align: 'center' }); g.restore();
   });
-  // v08 — college cards fly in and snap into one window
-  const COLS = ['Northgate Engg.', 'Riverside Tech', 'Lakeview Inst.', 'Hillside Univ.', 'Metro Engg.', 'Eastend Tech'];
+  // v08 — stick figures run out of different colleges into FindMyTeam
+  const COLS = [['Northgate Engg.', 230, 640], ['Riverside Tech', 850, 640], ['Lakeview Inst.', 230, 1250], ['Hillside Univ.', 850, 1250]];
   scene(s0('v08') - 0.04, 'cream', (g, t) => {
-    const snap = eio(seg(t, wt('v08', 7) - .1, wt('v08', 7) + .4));
-    const wx = 110, wy = 520, ww = 860, wh = 800;
-    if (snap > 0) { g.save(); g.globalAlpha = snap; panel(g, wx, wy, ww, wh, { title: 'findmyteam.tech', tag: 'all colleges' }); g.restore(); }
-    COLS.forEach((c, i) => { const t0 = s0('v08') + i * .12, a = eo(seg(t, t0, t0 + .3)); if (a <= 0) return;
-      const sx = i % 2 ? 1500 : -500, sy = 500 + i * 170, tx = wx + 40 + (i % 2) * 400, ty = wy + 130 + Math.floor(i / 2) * 210;
-      const fx = lerp(lerp(sx, 540 - 190, a), tx, snap), fy = lerp(lerp(sy, 600 + i * 130, a), ty, snap), r = (1 - snap) * (i % 2 ? .12 : -.12);
-      g.save(); g.translate(fx + 180, fy + 80); g.rotate(r); g.translate(-(fx + 180), -(fy + 80));
-      panel(g, fx, fy, 380, 170, { r: 14 }); txt(g, c, fx + 24, fy + 52, 34, { wt: 800 });
-      for (let k = 0; k < 5; k++) { g.fillStyle = [C.red, C.ink, C.grey, C.ink, C.red][k]; g.beginPath(); g.arc(fx + 50 + k * 54, fy + 118, 22, 0, 6.283); g.fill(); }
-      g.restore(); });
+    const T0 = s0('v08'), lock = wt('v08', 9) || T0 + 2.6;
+    // college buildings
+    COLS.forEach(([n, x, y], i) => pop(g, t, T0 + i * .1, x, y, () => {
+      g.fillStyle = C.white; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 130, y - 60); g.lineTo(x, y - 140); g.lineTo(x + 130, y - 60); g.closePath(); g.fill(); g.stroke();
+      rr(g, x - 120, y - 60, 240, 150, 6); g.fill(); g.stroke(); for (let c = 0; c < 4; c++) { g.beginPath(); g.moveTo(x - 85 + c * 57, y - 40); g.lineTo(x - 85 + c * 57, y + 70); g.stroke(); }
+      pill(g, x - 115, y + 125, n, { px: 24, fill: C.ink, col: C.white, line: null }); }, { d: .22 }));
+    // the app in the middle
+    const cx = 540, cy = 945, w = 300, h = 400, a0 = seg(t, T0 + .3, T0 + .55);
+    if (a0 > 0) pop(g, t, T0 + .3, cx, cy, () => { g.fillStyle = C.ink; rr(g, cx - w / 2 - 14, cy - h / 2 - 14, w + 28, h + 28, 40); g.fill(); g.fillStyle = C.white; rr(g, cx - w / 2, cy - h / 2, w, h, 28); g.fill();
+      g.fillStyle = C.red; rr(g, cx - w / 2, cy - h / 2, w, 70, [28, 28, 0, 0]); g.fill(); txt(g, 'FindMyTeam', cx, cy - h / 2 + 37, 32, { wt: 800, col: C.white, align: 'center' }); });
+    // runners: 3 per college, staggered; when they reach the app they become a dot in its grid
+    let inside = 0;
+    COLS.forEach(([, x, y], ci) => { for (let r = 0; r < 3; r++) { const st = T0 + .45 + ci * .18 + r * .32, p = eio(seg(t, st, st + .7)); if (p <= 0) continue;
+      if (p >= 1) { inside++; continue; }
+      const sx = x + (r - 1) * 40, sy = y + 60, ex = cx, ey = cy + 40, run = Math.sin(t * 24 + r) * 0.7;
+      stick(g, t, { x: lerp(sx, ex, p), y: lerp(sy, ey, p) - Math.abs(Math.sin(p * 12)) * 18, s: lerp(.62, .3, p), face: 'smile', ll: [0.25 + run, -.1], rl: [0.25 - run, -.1], la: [0.6 - run * .5, .3], ra: [0.6 + run * .5, .3], k: 200 + ci * 3 + r, lean: (ex > sx ? 1 : -1) * .15 }); } });
+    if (a0 >= 1) for (let i = 0; i < 12; i++) { const gx = cx - 100 + (i % 4) * 66, gy = cy - 80 + Math.floor(i / 4) * 80; const on = i < inside;
+      g.fillStyle = on ? (i % 3 === 0 ? C.red : C.ink) : 'rgba(0,0,0,.08)'; g.beginPath(); g.arc(gx, gy, on ? 22 * back(clamp((inside - i) * 1.5)) : 22, 0, 6.283); g.fill(); }
+    if (t > lock) pop(g, t, lock, cx, cy + h / 2 + 90, () => { g.fillStyle = C.red; rr(g, cx - 220, cy + h / 2 + 50, 440, 80, 12); g.fill(); txt(g, 'ALL IN ONE PLACE', cx, cy + h / 2 + 92, 34, { wt: 800, fam: 'Mono', col: C.white, align: 'center' }); });
   });
   // v09 — FIND TEAMMATES / FILL OPEN SPOTS / NETWORK
   scene(s0('v09') - 0.04, 'cream', (g, t) => {
@@ -157,8 +181,8 @@ export function events() {
   SC.forEach((s, i) => i && ev(s.t0, 'whoosh'));
   for (const id of ORDER) (WORDS[id] || []).forEach(([, tt], k) => { if (k % 2 === 0) ev(s0(id) + tt, 'tick'); });
   ev(wt('v01', 5) - .05, 'stamp'); [0, 1, 2].forEach(i => ev(s0('v02') + .1 + i * .18, 'stamp2')); ev(wt('v03', 7), 'riser_small');
-  ev(s0('v05'), 'fall'); ev(s0('v05') + .45, 'buzz'); ev(s0('v06'), 'swoosh'); ev(s0('v07') - 1.0, 'riser'); ev(s0('v07'), 'impact');
-  ev(wt('v08', 7), 'lock'); [1, 3, 12].forEach(w => ev(wt('v09', w) - .15, 'pop')); ev(s0('v10'), 'swoosh');
+  ev(s0('v05'), 'fall'); ev(s0('v05') + .45, 'buzz'); ev(s0('v06'), 'swoosh'); [0.35, 1.05, 1.75].forEach(d => { ev(s0('v06') + d, 'kick'); ev(s0('v06') + d + .08, 'whoosh2'); }); ev(s0('v07') - 1.0, 'riser'); ev(s0('v07'), 'impact');
+  ev(wt('v08', 9) || s0('v08') + 2.6, 'lock'); for (let i = 0; i < 12; i++) ev(s0('v08') + .45 + (i % 4) * .18 + Math.floor(i / 4) * .32 + .7, 'tick2'); [1, 3, 12].forEach(w => ev(wt('v09', w) - .15, 'pop')); ev(s0('v10'), 'swoosh');
   ev(wt('v11', 1), 'stamp'); ev(wt('v11', 1) + .3, 'swoosh'); ev(wt('v11', 1) + .45, 'ding'); ev(wt('v12', 1), 'stamp2'); ev(wt('v12', 1) + .25, 'swoosh'); ev(s0('v13'), 'impact');
   ORDER.forEach(id => ev(s0(id), 'vo', { id }));
   return E.sort((a, b) => a.t - b.t);

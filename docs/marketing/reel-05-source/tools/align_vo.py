@@ -3,7 +3,7 @@ import json, base64, os, sys, urllib.request, time, numpy as np, soundfile as sf
 key = open(os.environ['GEMINI_KEY_FILE']).read().strip(); model = os.environ.get('CHECK_MODEL', 'gemini-2.5-flash')
 L = json.load(open('vo_lines.json')); dur = json.load(open('vo/dur.json'))
 for C in sys.argv[1:]:
-    lines = [['', '_dir', 'Say energetically, like a cheeky young Indian narrator.']] + [l for l in L if l[0] == C]
+    lines = [['', '_dir', 'Say energetically, like a confident native English narrator.']] + [l for l in L if l[0] == C]
     numbered = '\n'.join(f'{i}: {l[2]}' for i, l in enumerate(lines))
     prompt = f"This audio reads these lines in order:\n{numbered}\nReturn only a JSON array of {len(lines)} numbers: the start time in seconds of each line (when its first word begins)."
     body = {"contents": [{"parts": [{"text": prompt}, {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(open(f'vo/chunk_{C}.wav', 'rb').read()).decode()}}]}], "generationConfig": {"responseMimeType": "application/json"}}

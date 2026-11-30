@@ -79,6 +79,9 @@ for e in EV:
         for k in range(7): add(fol, click(1.4, .6), t + k * .07, .3, 0)
     elif ty == 'impact': add(fol, thump(1, 42), t, 1, 0); add(fol, whoosh(.3, .8), t - .25, .4, 0)
     elif ty == 'click': add(fol, click(1, 1), t, .6, 0)
+    elif ty == 'kick': add(fol, thump(1, 80), t, .8, 0); add(fol, click(.6, 1), t, .5, 0)
+    elif ty == 'whoosh2': add(fol, whoosh(.4, .8), t, .45, 0)
+    elif ty == 'tick2': add(fol, pop(.6), t, .25, 0)
     elif ty == 'fall':
         for k in range(4): add(fol, thump(.7, 70 - k * 6), t + .12 + k * .08, .5, -.4 + k * .25)
     elif ty == 'riser_small': add(fol, riser(.4, .7), t - .3, .4, 0)
