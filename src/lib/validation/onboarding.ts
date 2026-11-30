@@ -61,9 +61,6 @@ export function detailsSchema(now: Date = new Date()) {
         .min(year, { error: `Graduation year must be ${year} or later.` })
         .max(year + 6, { error: `Graduation year must be ${year + 6} or earlier.` }),
     ),
-    birthYear: requiredInt("Enter your birth year.").pipe(
-      z.number().min(year - 40, { error: "Enter a valid birth year." }).max(year - 14, { error: "Enter a valid birth year." }),
-    ),
     confirmDegree: z.literal("on", { error: "Confirm that you are currently pursuing a B.Tech or B.E." }),
     acceptTerms: z.literal("on", { error: "Accept the terms and privacy notice to continue." }),
   });

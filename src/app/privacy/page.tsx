@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       </p>
       <h2 className="pt-2 text-base font-semibold">After launch</h2>
       <p>
-        We collect your email, name, mobile number, college, branch, year of study, graduation year and birth year to
+        We collect your email, name, mobile number, college, branch, year of study and graduation year to
         run your account and to help you find hackathon teammates. You can also add your skills, interests, bio,
         LinkedIn, GitHub and past hackathons.
       </p>

@@ -59,7 +59,6 @@ async function DetailsLoader() {
         branchId: me.branch_id ? String(me.branch_id) : "",
         yearOfStudy: me.year_of_study ? String(me.year_of_study) : "",
         graduationYear: me.graduation_year ? String(me.graduation_year) : "",
-        birthYear: me.birth_year ? String(me.birth_year) : "",
       }}
     >
       <section className="space-y-3 rounded-3xl bg-surface-muted p-5">

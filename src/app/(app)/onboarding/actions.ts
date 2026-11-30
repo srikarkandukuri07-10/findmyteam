@@ -16,7 +16,6 @@ const FIELDS = [
   "branchId",
   "yearOfStudy",
   "graduationYear",
-  "birthYear",
   "confirmDegree",
   "acceptTerms",
 ] as const;
@@ -49,7 +48,6 @@ export async function saveDetails(_prev: FormState, formData: FormData): Promise
     p_branch_id: input.branchId,
     p_year_of_study: input.yearOfStudy,
     p_graduation_year: input.graduationYear,
-    p_birth_year: input.birthYear,
     p_consent_version: CONSENT_VERSION,
   });
 

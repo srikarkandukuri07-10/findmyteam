@@ -381,3 +381,12 @@ Home gets a post box ("What type of teammates are you looking for?") and a feed 
 - **Review eligibility.** The PRD requires 7 days of shared team membership before a review, which may block most real hackathon teams. Decide before Module 10.
 - **Team invites at launch.** PRD section 6 includes invites in the launch flow, but TEAM-8 is marked P1. This plan includes invites in Module 7.
 - **One team per hackathon (TEAM-10).** Replaced by D29's limit of 3 active teams led per student; hackathons are typed text, so there is nothing to enforce it against.
+
+## D34 · No age limit; birth year not asked (2026-11-30)
+
+At the founder's request there is no age restriction anywhere, and onboarding no longer asks for a birth year, to keep sign-up short.
+
+- **Why now.** A student was stuck on onboarding Card 1 with "Couldn't save your details": the form accepted birth years 1986–2012 but the database only 1990–2015, so the save failed.
+- **Database** (`20261130000030_no_age_limit.sql`): the birth-year range check is gone, finishing onboarding no longer needs a birth year, and `save_onboarding_details` has an 8-argument version without it. The old 9-argument version stays until the new app is live on production; drop it in the next migration. Existing birth years stay stored, nullable.
+- **App:** the Birth year field, its validation and the privacy-page mention are removed.
+- **Open risk (D4 still applies).** Without a birth year FMT cannot tell whether someone is under 18. India's DPDP Act needs verifiable parental consent for minors, and Pro's investor pitching says 18+. Revisit before Pro launches or if legal advice requires it.

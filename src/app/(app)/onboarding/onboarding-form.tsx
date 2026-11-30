@@ -17,7 +17,6 @@ export type DetailsDefaults = {
   branchId: string;
   yearOfStudy: string;
   graduationYear: string;
-  birthYear: string;
 };
 
 const FORM_ID = "details-form";
@@ -115,7 +114,7 @@ export function DetailsForm({
               </Select>
             </Field>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Year of study" name="yearOfStudy" error={e.yearOfStudy}>
               <Select name="yearOfStudy" required defaultValue={v.yearOfStudy ?? defaults.yearOfStudy} error={e.yearOfStudy}>
                 <option value="" disabled>
@@ -139,17 +138,6 @@ export function DetailsForm({
                   </option>
                 ))}
               </Select>
-            </Field>
-            <Field label="Birth year" name="birthYear" error={e.birthYear}>
-              <Input
-                name="birthYear"
-                type="number"
-                inputMode="numeric"
-                placeholder="e.g. 2006"
-                required
-                defaultValue={v.birthYear ?? defaults.birthYear}
-                error={e.birthYear}
-              />
             </Field>
           </div>
         </section>

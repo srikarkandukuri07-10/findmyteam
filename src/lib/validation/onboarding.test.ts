@@ -10,7 +10,6 @@ const card1 = {
   branchId: "1",
   yearOfStudy: "2",
   graduationYear: "2029",
-  birthYear: "2007",
   confirmDegree: "on",
   acceptTerms: "on",
 };
@@ -29,7 +28,7 @@ describe("phoneField (D26)", () => {
 describe("detailsSchema (Card 1, AUTH-7)", () => {
   it("accepts a complete card and coerces numbers", () => {
     const r = detailsSchema(NOW).parse(card1);
-    expect(r).toMatchObject({ displayName: "Asha Rao", phone: "+919876543210", college: "Vasavi College of Engineering", birthYear: 2007 });
+    expect(r).toMatchObject({ displayName: "Asha Rao", phone: "+919876543210", college: "Vasavi College of Engineering" });
   });
   it("requires a college name", () => {
     expect(detailsSchema(NOW).safeParse({ ...card1, college: " " }).success).toBe(false);
