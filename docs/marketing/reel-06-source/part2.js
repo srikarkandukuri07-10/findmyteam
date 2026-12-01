@@ -1,6 +1,5 @@
 
 // ───────── hook overlays (on top of the 3D) ─────────
-import { render3d } from './hook3d.js';
 function hookT() { return { strike: s1('v01') - .25, xr0: s0('v02') - .05, xr1: s1('v02') + .2, scar0: s0('v03') - .05, scar1: s1('v03') + .15, surv0: s0('v04') - .05, room0: s0('v05') - .05, room1: s1('v05') + .4 }; }
 function hookCaption(g, t) {
   const ids = ['v01', 'v02', 'v03', 'v04', 'v05']; const id = ids.find(i => t >= s0(i) - .05 && t < (ids[ids.indexOf(i) + 1] ? s0(ids[ids.indexOf(i) + 1]) - .05 : s0('v06') - .05)); if (!id) return;
@@ -95,9 +94,10 @@ export function buildScenes() {
 
 // ───────── events (sound) ─────────
 export function events() {
-  const E = [], ev = (t, type, o = {}) => E.push({ t: +t.toFixed(3), type, ...o }); const T = hookT();
-  ev(0, 'rain', { d: T.xr0 }); ev(T.strike, 'thunder'); ev(T.xr0, 'zap', { d: T.xr1 - T.xr0 }); ev(T.scar0, 'crackle', { d: T.scar1 - T.scar0 }); ev(T.surv0, 'rain_soft', { d: T.room0 - T.surv0 }); ev(T.room0, 'hum', { d: T.room1 - T.room0 });
-  [T.xr0, T.scar0, T.surv0, T.room0].forEach(x => ev(x, 'cut')); ev(wt('v05', 8) || s1('v05') - .6, 'stamp');
+  const E = [], ev = (t, type, o = {}) => E.push({ t: +t.toFixed(3), type, ...o });
+  const K = hookTimes(); ev(0, 'rain_soft', { d: K.strike }); ev(K.strike, 'thunder'); ev(K.x0, 'cut'); ev(K.x0 + .1, 'zap', { d: 2.3 });
+  for (let i = 0; i < 9; i++) ev(K.x0 + .9 + (i + 1) / 9 * 1.5, 'tick2'); ev(K.scar0, 'cut'); ev(K.scar0 + .55, 'crackle', { d: 2.0 }); ev(K.surv0, 'cut');
+  for (let i = 0; i < 10; i++) if (i !== 3) ev(K.surv0 + .05 + Math.abs(i - 3) * .05, 'tick2'); ev(K.team0, 'cut'); ev(K.letgo + .15, 'fall'); ev(K.letgo + .5, 'stamp');
   SC.forEach(s => ev(s.t0, 'whoosh')); for (const id of ORDER.slice(5)) (WORDS[id] || []).forEach(([, tt], k) => { if (k % 2 === 0) ev(s0(id) + tt, 'tick'); });
   ev(s0('v06') - 1.0, 'riser'); ev(s0('v06'), 'impact'); ev(wt('v08', 1), 'stamp'); ev(wt('v08', 1) + .3, 'swoosh'); ev(wt('v08', 7), 'stamp2'); ev(wt('v08', 7) + .25, 'swoosh');
   ev(wt('v09', 5), 'swoosh'); ev(wt('v09', 5) + .4, 'ding'); ev(s0('v10'), 'impact');
@@ -108,11 +108,7 @@ export function events() {
 // ───────── render ─────────
 export function render(g, t) {
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (t < s0('v06') - .04) {
-    const c3 = render3d(t, hookT()); const T = hookT(), lf = t - T.strike, sh = lf > 0 && lf < .5 ? (1 - lf / .5) * 18 : 0;
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.drawImage(c3, Math.sin(t * 90) * sh, Math.cos(t * 77) * sh);
-    hookOverlay(g, t); hookCaption(g, t); return;
-  }
+  if (t < s0('v06') - .04) { renderHook(g, t); header(g, t, false); caption(g, t, 'cream'); return; }
   let k = 0; for (let i = 0; i < SC.length; i++) if (t >= SC[i].t0) k = i;
   const S = SC[k], lt = t - S.t0, kind = S.t0 >= s0('v10') - .05 ? 'red' : 'cream';
   const punch = 1 + 0.06 * (1 - eo(lt / 0.16)), drift = 1 + 0.015 * Math.sin(t * 0.9), beat = 1 + 0.008 * Math.exp(-((t % (60 / 122)) * 14));

@@ -55,15 +55,15 @@ function caption(g, t, kind) {
 }
 
 // ───────── chapter header + persistent widgets ─────────
-const CH = [['v06', '01', 'the fix', 'find my team']];
+const CH = [['v01', '00', 'what happens if', 'lightning'], ['v06', '01', 'the fix', 'find my team']];
 function chapter(t) { let c = CH[0]; for (const k of CH) if (t >= s0(k[0])) c = k; return c; }
 function header(g, t, dark) {
   const c = chapter(t), i = CH.indexOf(c) + 1;
   g.font = F(30, 500, 'Mono'); g.fillStyle = dark ? '#8d8c86' : '#6d6c66'; g.textBaseline = 'middle';
   const s = `// ${c[1]} — ${c[2]} · ${c[3]}`, ch = seg(t, s0(c[0]), s0(c[0]) + 0.35), n = Math.floor(s.length * (i === 1 ? 1 : ch));
   g.fillText(s.slice(0, n), 120, 140);
-  const r = 'FMT ', w = g.measureText(r).width; g.fillText(r, W - 120 - w - g.measureText(`${i}/1`).width, 140);
-  g.fillStyle = C.red; g.fillText(`${i}/1`, W - 120 - g.measureText(`${i}/1`).width, 140);
+  const r = 'FMT ', w = g.measureText(r).width; g.fillText(r, W - 120 - w - g.measureText(`${i}/2`).width, 140);
+  g.fillStyle = C.red; g.fillText(`${i}/2`, W - 120 - g.measureText(`${i}/2`).width, 140);
 }
 function halftone(g, x, y, w, h, dark) {   // dotted offset shadow, like a print
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = dark ? 'rgba(255,255,255,.18)' : 'rgba(18,18,18,.55)';
